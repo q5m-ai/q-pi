@@ -19,7 +19,8 @@
 /.pi/sessions/
 /.pi/auth.json
 /.pi/models.json
-/.pi/extensions/
+/.pi/extensions/*
+!/.pi/extensions/q5m-sessions.js
 /node_modules/
 /coverage/
 .DS_Store
