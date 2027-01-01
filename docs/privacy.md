@@ -56,6 +56,13 @@ report. Minimize sensitive fields even when the source is legitimately accessibl
 Do not automatically mirror local chats into q5m memory or recall. Store only
 useful curated facts with appropriate scope and user intent.
 
+[Conversation commands](sessions.md) are opt-in. Browsing shows remote text
+in the host UI; notifications and dialogs may appear in a Paseo timeline.
+Continuing locally adds the displayed excerpt to Pi history and model context.
+A confirmed reply or handoff creates a real q5m message and can run tools.
+Review the exact text and destination, including any private details Pi may
+have repeated in its answer. The commands do not redact secrets for you.
+
 ## If something leaks
 
 Stop publishing. Revoke exposed credentials with the owning service, notify the

@@ -95,6 +95,14 @@ its destructive-action confirmations. q-pi only supplies workspace behavior and
 workflows. Without it, the CLI fallback remains supported. With it, do not bypass
 a confirmation or rejection by switching to the CLI.
 
+## Workspace conversation commands
+
+`/q5m-sessions` and `/q5m-handoff` are [project commands](sessions.md),
+not part of `/q5m`. They need a trusted checkout, interactive dialogs, and
+`q5m sessions --help` on the Pi host (CLI 0.3+). Check `q5m --version` even
+if the optional native package is up to date. The general readiness check
+doesn't test session support. No global Pi package change is necessary.
+
 ## Paseo (recommended, optional)
 
 [Paseo](https://paseo.sh) is recommended for using this workspace with a Pi agent,

@@ -93,9 +93,11 @@ test('ignore rules protect personal artifacts but retain public resources', () =
     copyFileSync('.gitignore', join(directory, '.gitignore'));
     const ignored = ['private/AGENTS.md', 'private/report.html', '.env', '.env.local',
       '.pi/auth.json', '.pi/settings.json', '.pi/npm/cache.json', '.pi/git/package/file',
+      '.pi/extensions/private.js', '.pi/extensions/custom/index.ts',
       'exports/calendar.csv', 'sessions/session.json', 'conversation.jsonl', 'debug.log'];
     const publicPaths = ['AGENTS.md', 'README.md', 'favicon.png', '.pi/prompts/day-plan.md',
-      '.agents/skills/q5m-workflows/SKILL.md', 'scripts/doctor.mjs', 'examples/private-AGENTS.md'];
+      '.agents/skills/q5m-workflows/SKILL.md', 'scripts/doctor.mjs', 'examples/private-AGENTS.md',
+      '.pi/extensions/q5m-sessions.js'];
     for (const [paths, expected] of [[ignored, 0], [publicPaths, 1]]) {
       for (const path of paths) {
         const result = spawnSync('git', ['check-ignore', '--no-index', '-q', path], { cwd: directory });

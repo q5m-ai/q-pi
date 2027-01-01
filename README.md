@@ -29,9 +29,9 @@ pi
 ```
 
 Review this repository before trusting its project resources. Pi automatically
-loads the root `AGENTS.md`; trust the project to enable its local prompts and
-skill discovery. Then ask for an ordinary task. No npm dependency install is
-needed for this workspace or its tests.
+loads the root `AGENTS.md`; trust the project to enable local prompts, skills,
+and the [conversation commands](docs/sessions.md). Then ask for an ordinary task.
+No npm dependency install is needed for this workspace or its tests.
 
 **First time?** Say “Set up q5m for me.” The agent checks prerequisites, installs
 only a missing CLI with your approval, guides secure login, and verifies the
@@ -57,6 +57,21 @@ workspace with a Pi agent. It isn't required; running Pi directly works too.
 Missing prerequisites? See [setup and troubleshooting](docs/setup.md), including
 Paseo, older CLI login flows, and remote-host authentication.
 
+## Pick up a conversation
+
+With an authenticated q5m CLI 0.3+ and a trusted Pi workspace:
+
+- **`/q5m-sessions`** browses a Home. Read a conversation, reply in q5m, or
+  bring the displayed text into Pi and keep working with local tools.
+- **`/q5m-handoff`** starts a new q5m conversation with one reviewed note.
+  Write it yourself or start from Pi's last answer. Confirm the agent and Home
+  before anything is sent.
+- **`/q5m-sessions last`** reopens the last conversation you continued or sent
+  to on this Pi branch. **`/q5m-sessions status`** checks the last submission.
+
+Normal Pi prompts are never forwarded as q5m chat messages. See the
+[walkthrough and privacy boundaries](docs/sessions.md).
+
 ## What you get
 
 | Path | Purpose |
@@ -65,6 +80,7 @@ Paseo, older CLI login flows, and remote-host authentication.
 | `favicon.png` | Q agent's original icon, automatically discovered by Paseo |
 | `.agents/skills/q5m-workflows/` | Schema-driven CLI fallback, loaded when needed |
 | `.pi/prompts/` | Optional `/day-plan`, `/weekly-review`, `/build-workflow` shortcuts |
+| `.pi/extensions/q5m-sessions.js` | User-invoked conversation commands using the installed CLI |
 | `scripts/doctor.mjs` | Read-only readiness checks, with no credential or catalog dumps |
 | `examples/private-AGENTS.md` | Starting point for private preferences |
 | `private/` (ignored, created by you) | Personal notes, generated artifacts, local workflows, and scratch work |

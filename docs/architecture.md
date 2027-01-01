@@ -38,10 +38,22 @@ No copied agent catalogs, hardcoded integration lists, alternative permission
 model, direct credential reads, or new API client. No bundled extension download
 on project trust: users explicitly opt into installing the official package.
 
-q5m CLI's gateway executes tools; it is not a remote chat loop. Local conversations
-remain in the chosen runtime. q5m recall searches q5m conversations, not those
-local sessions. q-pi does not implement transcript sync, a scheduler, a marketplace,
-a local memory database, or full offline support.
+The tool gateway doesn't start a remote chat. q5m recall searches q5m
+conversations, not local Pi/Paseo history. q-pi doesn't implement transcript
+sync, a scheduler, a marketplace, a local memory database, or full offline support.
+
+## Explicit conversation transfer
+
+The [workspace commands](sessions.md) are separate from the official native
+extension. `.pi/extensions/q5m-sessions.js` registers only user commands and
+uses `scripts/q5m-sessions.mjs` to invoke the official `q5m sessions` CLI. No
+startup requests, prompt interception, second API client, or global install.
+
+q5m owns the remote session and executes a confirmed `start` or `send`. Pi
+continues to own local turns. Importing a page adds quoted text as a custom
+message without starting a turn. The branch records identifiers for exact
+reopening and request checks, not a second remote transcript. No background
+polling, automatic retry or implicit switch of Home.
 
 ## Source review
 
@@ -65,5 +77,5 @@ package versions can differ (notably the login UX).
 Add portable prompts under `.pi/prompts/`, task-specific skills under
 `.agents/skills/`, and tested helper scripts under `scripts/`. Personal versions
 belong in `private/`; add their paths to private preferences so an agent can load
-them explicitly. A real Pi extension can be added later if a UI or execution
-feature genuinely needs one. Don't duplicate the official q5m extension.
+them explicitly. Reserve project extensions for features that need Pi's UI or
+session APIs. Don't duplicate the official q5m extension.
